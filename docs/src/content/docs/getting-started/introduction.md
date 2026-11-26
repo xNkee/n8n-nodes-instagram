@@ -7,7 +7,7 @@ sidebar:
 
 # Introduction
 
-**`@rizkifirmansyah/n8n-nodes-instagram-api`** is an n8n community node that integrates with the **Instagram API with Instagram Login** (also known as *Business Login for Instagram*) powered by Meta Graph API `v26.0`.
+**`@xnkee/n8n-nodes-instagram`** is an n8n community node that integrates with the **Instagram API with Instagram Login** (also known as *Business Login for Instagram*) powered by Meta Graph API `v26.0`.
 
 Unlike traditional Instagram nodes that require your Instagram account to be connected to a Facebook Page, this node communicates directly with Instagram Professional accounts (Business & Creator) using Instagram's modern authentication and publishing endpoints.
 

@@ -80,6 +80,15 @@ export class Instagram implements INodeType {
           },
         },
       },
+      {
+        name: 'instagramUnifiedLoginOAuth2Api',
+        required: true,
+        displayOptions: {
+          show: {
+            authentication: ['unifiedLogin'],
+          },
+        },
+      },
     ],
     properties: [
       {
@@ -94,6 +103,10 @@ export class Instagram implements INodeType {
           {
             name: 'Access Token (Long-Lived User Token)',
             value: 'accessToken',
+          },
+          {
+            name: 'Unified Login (Instagram or Facebook Login)',
+            value: 'unifiedLogin',
           },
         ],
         default: 'oAuth2',

@@ -1,6 +1,6 @@
-# @rizkifirmansyah/n8n-nodes-instagram-api
+# @xnkee/n8n-nodes-instagram
 
-[![npm version](https://badge.fury.io/js/@rizkifirmansyah%2Fn8n-nodes-instagram-api.svg)](https://badge.fury.io/js/@rizkifirmansyah%2Fn8n-nodes-instagram-api)
+[![npm version](https://badge.fury.io/js/@xnkee%2Fn8n-nodes-instagram.svg)](https://badge.fury.io/js/@xnkee%2Fn8n-nodes-instagram)
 [![Documentation](https://img.shields.io/badge/docs-Website-blue)](https://instagram-n8n-node.rizkifirmansyah.com/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
@@ -14,9 +14,10 @@ This node enables automated interactions with Instagram Professional accounts (B
 
 ## 🌟 Key Features
 
-- **🔐 Dual Authentication Methods**:
+- **🔐 Three Authentication Methods**:
   - **OAuth2 (Instagram Business Login)**: Standard Meta OAuth 2.0 authorization flow.
   - **Access Token (Direct / Long-Lived Token)**: Direct token-based authentication (supporting 60-day long-lived tokens).
+  - **Unified Login (Instagram or Facebook Login)**: Instagram API with Unified Login via a login configuration (`config_id`), calling `graph.facebook.com` with a Business Integration System User Access Token.
 - **👤 User & Profile**:
   - Retrieve authenticated user profile (`/me`) or look up other accounts (`biography`, `followers_count`, `media_count`, `website`, etc.).
   - Retrieve user-level account insights.
@@ -93,7 +94,7 @@ The node uses the latest official Instagram Business Login scopes:
 1. Open your **n8n instance**.
 2. Go to **Settings** > **Community Nodes**.
 3. Click **Install a community node**.
-4. Enter the package name: `@rizkifirmansyah/n8n-nodes-instagram-api`
+4. Enter the package name: `@xnkee/n8n-nodes-instagram`
 5. Accept the risks and click **Install**.
 
 ### Option 2: Manual / Local Development (with Bun)
@@ -112,7 +113,7 @@ bun link
 
 In your n8n root / custom nodes folder:
 ```bash
-npm link @rizkifirmansyah/n8n-nodes-instagram-api
+npm link @xnkee/n8n-nodes-instagram
 ```
 
 ---
@@ -140,6 +141,7 @@ n8n-nodes-instagram-api/
 ├── credentials/
 │   ├── InstagramApi.credentials.ts        # Access Token Credentials
 │   ├── InstagramOAuth2Api.credentials.ts  # OAuth2 Business Login Credentials
+│   ├── InstagramUnifiedLoginOAuth2Api.credentials.ts  # Unified Login OAuth2 Credentials
 │   └── instagram.svg                      # Vector Logo
 ├── nodes/
 │   └── Instagram/

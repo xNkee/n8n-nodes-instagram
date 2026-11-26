@@ -51,5 +51,7 @@ export async function handleCustom(
     endpointPath,
     body,
     qs,
+    // Send the path exactly as typed (e.g. /me/assigned_instagram_accounts with Unified Login)
+    { rawEndpoint: true },
   );
 }

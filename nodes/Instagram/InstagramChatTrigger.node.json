@@ -1,0 +1,16 @@
+{
+  "node": "@xnkee/n8n-nodes-instagram.instagramChatTrigger",
+  "nodeVersion": "1.0",
+  "codexVersion": "1.0",
+  "categories": [
+    "Social Media",
+    "Communication"
+  ],
+  "resources": {
+    "primaryDocumentation": [
+      {
+        "url": "https://developers.facebook.com/docs/instagram-platform/webhooks"
+      }
+    ]
+  }
+}

@@ -1,10 +1,9 @@
 {
-  "name": "@rizkifirmansyah/n8n-nodes-instagram-api",
-  "version": "0.2.4",
-  "description": "n8n community node for Instagram API with Instagram Login (Business Login for Instagram) & AI Agent Tool",
+  "name": "@xnkee/n8n-nodes-instagram",
+  "version": "2.1.0",
+  "description": "n8n community node for the Instagram API with Unified Login (Instagram or Facebook), Instagram Login (Business Login for Instagram) & AI Agent Tool",
   "publishConfig": {
-    "access": "public",
-    "provenance": true
+    "access": "public"
   },
   "keywords": [
     "n8n-community-node-package",
@@ -12,6 +11,7 @@
     "instagram",
     "instagram-api",
     "instagram-login",
+    "unified-login",
     "meta",
     "business-login",
     "ai-tool",
@@ -19,14 +19,16 @@
   ],
   "license": "MIT",
   "author": {
-    "name": "Rizki Firmansyah",
-    "email": "firmansyah720.fs@gmail.com"
+    "name": "xnkee"
   },
-  "homepage": "https://github.com/legenhand/n8n-nodes-instagram-api",
-  "repository": {
-    "type": "git",
-    "url": "https://github.com/legenhand/n8n-nodes-instagram-api.git"
-  },
+  "contributors": [
+    {
+      "name": "Rizki Firmansyah",
+      "email": "firmansyah720.fs@gmail.com",
+      "url": "https://github.com/legenhand/n8n-nodes-instagram-api"
+    }
+  ],
+  "homepage": "https://www.npmjs.com/package/@xnkee/n8n-nodes-instagram",
   "main": "dist/index.js",
   "files": [
     "dist"
@@ -35,14 +37,16 @@
     "n8nNodesApiVersion": 1,
     "credentials": [
       "dist/credentials/InstagramApi.credentials.js",
-      "dist/credentials/InstagramOAuth2Api.credentials.js"
+      "dist/credentials/InstagramOAuth2Api.credentials.js",
+      "dist/credentials/InstagramUnifiedLoginOAuth2Api.credentials.js"
     ],
     "nodes": [
-      "dist/nodes/Instagram/Instagram.node.js"
+      "dist/nodes/Instagram/Instagram.node.js",
+      "dist/nodes/Instagram/InstagramChatTrigger.node.js"
     ]
   },
   "scripts": {
-    "build": "rm -rf dist && tsc && mkdir -p dist/nodes/Instagram dist/credentials && cp nodes/Instagram/*.svg nodes/Instagram/*.json dist/nodes/Instagram/ && cp credentials/*.svg dist/credentials/",
+    "build": "node -e \"require('fs').rmSync('dist',{recursive:true,force:true})\" && tsc && node scripts/copy-assets.mjs",
     "dev": "tsc --watch",
     "docs:dev": "bun --cwd docs dev",
     "docs:build": "bun --cwd docs build",

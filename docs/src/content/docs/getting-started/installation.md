@@ -18,7 +18,7 @@ You can install this node into n8n using either the graphical Community Nodes UI
 3. Click **Install a community node**.
 4. Enter the package name:
    ```text
-   @rizkifirmansyah/n8n-nodes-instagram-api
+   @xnkee/n8n-nodes-instagram
    ```
 5. Check the agreement checkbox and click **Install**.
 6. Once installed, the node **Instagram** and sub-node **Instagram Tool** will appear in the node creation palette.
@@ -35,7 +35,7 @@ If you are running n8n via Docker or Docker Compose, you can install the communi
 FROM n8nio/n8n:latest
 
 USER root
-RUN npm install -g @rizkifirmansyah/n8n-nodes-instagram-api
+RUN npm install -g @xnkee/n8n-nodes-instagram
 USER node
 ```
 
@@ -77,5 +77,5 @@ bun run build
 bun link
 
 # 4. In your n8n root or ~/.n8n/custom directory
-npm link @rizkifirmansyah/n8n-nodes-instagram-api
+npm link @xnkee/n8n-nodes-instagram
 ```

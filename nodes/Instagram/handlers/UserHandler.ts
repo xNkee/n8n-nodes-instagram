@@ -1,8 +1,17 @@
 import { IDataObject, IExecuteFunctions, NodeOperationError } from 'n8n-workflow';
-import { getResolvedUserId, instagramApiRequest, resolveParameterList } from '../GenericFunctions';
+import {
+  getResolvedUserId,
+  instagramApiRequest,
+  isUnifiedLogin,
+  resolveParameterList,
+} from '../GenericFunctions';
 
 const ALL_USER_FIELDS =
   'id,user_id,username,name,account_type,profile_picture_url,followers_count,follows_count,media_count,biography,website';
+
+// graph.facebook.com (Unified Login) does not expose the Instagram Login-only fields user_id and account_type
+const ALL_USER_FIELDS_UNIFIED_LOGIN =
+  'id,username,name,profile_picture_url,followers_count,follows_count,media_count,biography,website';
 
 const ALL_USER_INSIGHTS_METRICS =
   'reach,views,accounts_engaged,total_interactions,likes,comments,shares,saves,replies,profile_views,website_clicks,content_views';
@@ -12,7 +21,10 @@ async function handleGetUserProfile(
   operation: string,
   i: number,
 ): Promise<any> {
-  const fields = resolveParameterList.call(this, i, ALL_USER_FIELDS, 'fields', 'fieldsMode');
+  const allFields = (await isUnifiedLogin.call(this))
+    ? ALL_USER_FIELDS_UNIFIED_LOGIN
+    : ALL_USER_FIELDS;
+  const fields = resolveParameterList.call(this, i, allFields, 'fields', 'fieldsMode');
   const endpoint = operation === 'getMe' ? '/me' : `/${this.getNodeParameter('userId', i) as string}`;
   return await instagramApiRequest.call(this, 'GET', endpoint, {}, { fields });
 }
