@@ -1,6 +1,6 @@
 {
   "name": "@xnkee/n8n-nodes-instagram",
-  "version": "2.1.0",
+  "version": "2.2.0",
   "description": "n8n community node for the Instagram API with Unified Login (Instagram or Facebook), Instagram Login (Business Login for Instagram) & AI Agent Tool",
   "publishConfig": {
     "access": "public"

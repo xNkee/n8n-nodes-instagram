@@ -1,5 +1,6 @@
 import {
   IExecuteFunctions,
+  ILoadOptionsFunctions,
   INodeExecutionData,
   INodeType,
   INodeTypeDescription,
@@ -24,6 +25,7 @@ import {
   customOperations,
 } from './descriptions';
 
+import { getUnifiedLoginAccounts } from './GenericFunctions';
 import { handleUser } from './handlers/UserHandler';
 import { handleMedia } from './handlers/MediaHandler';
 import { handleComment } from './handlers/CommentHandler';
@@ -112,6 +114,22 @@ export class Instagram implements INodeType {
         default: 'oAuth2',
       },
       {
+        displayName: 'Instagram Account Name or ID',
+        name: 'instagramAccountId',
+        type: 'options',
+        typeOptions: {
+          loadOptionsMethod: 'getUnifiedLoginAccounts',
+        },
+        default: '',
+        displayOptions: {
+          show: {
+            authentication: ['unifiedLogin'],
+          },
+        },
+        description:
+          'Instagram professional account to use, among the ones shared with the app during login. Choose from the list, or specify an ID using an <a href="https://docs.n8n.io/code/expressions/">expression</a>.',
+      },
+      {
         displayName: 'Resource',
         name: 'resource',
         type: 'options',
@@ -172,6 +190,14 @@ export class Instagram implements INodeType {
       ...customOperations,
       ...customFields,
     ],
+  };
+
+  methods = {
+    loadOptions: {
+      async getUnifiedLoginAccounts(this: ILoadOptionsFunctions) {
+        return await getUnifiedLoginAccounts.call(this);
+      },
+    },
   };
 
   async execute(this: IExecuteFunctions): Promise<INodeExecutionData[][]> {

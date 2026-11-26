@@ -107,6 +107,19 @@ export async function getUnifiedLoginAccountId(this: InstagramRequestContext): P
     return await cached;
   }
 
+  // Account picked in the node ("Instagram Account" field) wins over the credential setting
+  let nodeAccountId = '';
+  try {
+    const value = (this as IExecuteFunctions).getNodeParameter('instagramAccountId', 0, '');
+    // Load-options/hook contexts take (name, fallback), so ignore non-string fallbacks
+    nodeAccountId = typeof value === 'string' ? value.trim() : '';
+  } catch {
+    nodeAccountId = '';
+  }
+  if (nodeAccountId) {
+    return nodeAccountId;
+  }
+
   const lookup = (async () => {
     const credentials = await this.getCredentials(UNIFIED_LOGIN_CREDENTIAL);
     const configuredId = ((credentials.instagramAccountId as string) || '').trim();
@@ -145,7 +158,7 @@ export async function getUnifiedLoginAccountId(this: InstagramRequestContext): P
         .join(', ');
       throw new NodeOperationError(
         this.getNode(),
-        `Several Instagram accounts are shared with this app: ${list}. Set "Instagram Account ID" on the credential to choose one.`,
+        `Several Instagram accounts are shared with this app: ${list}. Choose one in the node's "Instagram Account" field (or set "Instagram Account ID" on the credential).`,
       );
     }
 
@@ -324,3 +337,52 @@ export function resolveParameterList(
   return selected || allDefaultValue;
 }
 
+
+/**
+ * Unified Login only: lists the Instagram professional accounts shared with the app
+ * (GET /me/assigned_instagram_accounts), for the node's account selector.
+ */
+export async function getUnifiedLoginAccounts(
+  this: ILoadOptionsFunctions,
+): Promise<Array<{ name: string; value: string; description?: string }>> {
+  const credentials = await this.getCredentials(UNIFIED_LOGIN_CREDENTIAL);
+  const accounts: Array<{ id: string; username?: string; name?: string }> = [];
+  let url: string | undefined = buildUrl(
+    UNIFIED_LOGIN_CREDENTIAL,
+    credentials,
+    '/me/assigned_instagram_accounts',
+  );
+  let qs: IDataObject = { fields: 'id,username,name', limit: 100 };
+
+  try {
+    while (url) {
+      const response: any = await this.helpers.httpRequestWithAuthentication.call(
+        this,
+        UNIFIED_LOGIN_CREDENTIAL,
+        { method: 'GET', url, qs, json: true },
+      );
+      accounts.push(...((response?.data as typeof accounts) || []));
+      url = response?.paging?.next as string | undefined;
+      qs = {};
+    }
+  } catch (error: any) {
+    throw toNodeApiError(this, error);
+  }
+
+  const options = accounts
+    .map((account) => ({
+      name: account.username ? `@${account.username}` : account.name || account.id,
+      value: account.id,
+      description: `ID: ${account.id}`,
+    }))
+    .sort((a, b) => a.name.localeCompare(b.name));
+
+  return [
+    {
+      name: 'From Credential / Auto-Detect',
+      value: '',
+      description: 'Use the "Instagram Account ID" set on the credential, or the only shared account',
+    },
+    ...options,
+  ];
+}
