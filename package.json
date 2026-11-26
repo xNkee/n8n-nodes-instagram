@@ -29,6 +29,13 @@
     }
   ],
   "homepage": "https://www.npmjs.com/package/@xnkee/n8n-nodes-instagram",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/xNkee/n8n-nodes-instagram.git"
+  },
+  "bugs": {
+    "url": "https://github.com/xNkee/n8n-nodes-instagram/issues"
+  },
   "main": "dist/index.js",
   "files": [
     "dist"
